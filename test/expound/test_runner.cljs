@@ -1,5 +1,5 @@
 (ns expound.test-runner
-  (:require [jx.reporter.karma :refer-macros [#_run-tests #_run-all-tests]]
+  (:require [cljs.test :as ct :include-macros true]
             [expound.alpha-test]
             [expound.paths-test]
             [expound.printer-test]
@@ -12,18 +12,12 @@
 
 (enable-console-print!)
 
-;; runs all tests in all namespaces
-;; This is what runs by default
-(defn ^:export run-all [karma]
-  (jx.reporter.karma/run-all-tests karma))
+;; Exit non-zero when any test fails or errors, so bin/tests (and CI) fail
+(defmethod ct/report [::ct/default :end-run-tests] [m]
+  (when-not (ct/successful? m)
+    (set! (.-exitCode js/process) 1)))
 
-;; runs all tests in all namespaces - only namespaces with names matching
-;; the regular expression will be tested
-;; You can use this by changing client.args in karma.conf.js
-#_(defn ^:export run-all-regex [karma]
-    (run-all-tests karma #".*-test$"))
+(defn -main [& _args]
+  (ct/run-all-tests #"expound\..*-test"))
 
-;; runs all tests in the given namespaces
-;; You can use this by changing client.args in karma.conf.js
-#_(defn ^:export run [karma]
-    (run-tests karma 'expound.alpha-test))
+(set! *main-cli-fn* -main)

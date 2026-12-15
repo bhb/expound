@@ -13,4 +13,4 @@ compile_status="${1:-No status}"
 # popd
 
 echo "Compilation status: $compile_status"
-./node_modules/karma/bin/karma start --single-run
+node resources/public/test-web/test.js
