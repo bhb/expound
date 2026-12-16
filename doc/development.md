@@ -20,7 +20,11 @@ M-x cider-connect
 
 ## Running CLJS tests
 
-### Karma
+Tests are compiled for Node and run with `node`.
+
+`lein with-profile test-web cljsbuild once test && bin/tests`
+
+or, to re-run on change:
 
 `lein with-profile test-web cljsbuild auto test`
 `ls ./resources/public/test-web/test.js | entr -s 'sleep 1; bin/tests'`

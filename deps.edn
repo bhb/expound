@@ -31,11 +31,7 @@
            ;; open http://localhost:9500/figwheel-extra-main/auto-testing
            :figwheel-repl {:extra-paths ["resources" "target"]
                            :extra-deps {com.bhauman/figwheel-main       {:mvn/version "0.1.9"}
-                                        com.bhauman/rebel-readline-cljs {:mvn/version "0.1.4"}
-                                        ;;;;;;;;;;; test deps ;;;;;;;;;;;;;;
-                                        ;; not necessary for tests, but just for legacy karma set up
-                                        ;; until I remove it
-                                        karma-reporter/karma-reporter   {:mvn/version "3.1.0"}}
+                                        com.bhauman/rebel-readline-cljs {:mvn/version "0.1.4"}}
                            :main-opts ["-m" "figwheel.main"
                                        "-b" "dev"
                                        "-r"]}}}

@@ -54,7 +54,6 @@ jobs:
       - restore-deps
       - run: bin/install-clojure
       - run: bin/install-bb
-      - run: npm install
       - run: lein check
       - run:
           name: 'Check artifact isolation + lack of reflection/boxing warnings'
@@ -80,7 +79,6 @@ jobs:
       - checkout
       - restore-deps
       - run: bin/install-clojure
-      - run: npm install
       # The version number (1.10.439) is important - it's the last version in which CLJS itself
       # did NOT include 'goog.string.format' so it's the last version that will reproduce https://github.com/bhb/expound/issues/183
       - run: clojure -Sdeps '{:deps {org.clojure/clojurescript {:mvn/version "1.10.439"}}}' -m cljs.main -re node -i test/cljs_test.cljs

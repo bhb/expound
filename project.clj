@@ -17,9 +17,8 @@
   :cljsbuild {:builds
               [{:id "test"
                 :source-paths ["src" "test"]
-                :compiler {;; If you change output-to or output-dir,
-                           ;; you must update karma.conf.js to match
-                           :asset-path "test-web/out"
+                :compiler {;; If you change output-to, you must update bin/tests to match
+                           :target :nodejs
                            :output-to "resources/public/test-web/test.js"
                            :output-dir "resources/public/test-web/out"
                            :main "expound.test-runner"
@@ -96,8 +95,7 @@
                                         (pjstadig.humane-test-output/activate!)]
                            }
              :test-web [:test-common
-                        {:source-paths ["test"]
-                         :dependencies [[karma-reporter "3.1.0"]]}]
+                        {:source-paths ["test"]}]
              :cljs-repl {:dependencies [[cider/piggieback "0.5.3"]]}
              :clj-1.9.0 {:dependencies [[org.clojure/clojure "1.9.0" :upgrade false]
                                         [metosin/spec-tools "0.7.1" :upgrade false]]}

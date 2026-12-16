@@ -8,19 +8,8 @@
                #_[orchestra-cljs.spec.test :as st]
                :clj [orchestra.spec.test :as st])
             [expound.alpha :as expound]
-            [clojure.test :as ct]
-            [com.gfredericks.test.chuck.clojure-test :as chuck]
             [expound.util :as util]
             [clojure.test.check.generators :as gen]))
-
-;; test.chuck defines a reporter for the shrunk results, but only for the
-;; default reporter (:cljs.test/default). Since karma uses its own reporter,
-;; we need to provide an implementation of the report multimethod for
-;; the karma reporter and shrunk results
-
-(defmethod ct/report [:jx.reporter.karma/karma ::chuck/shrunk] [m]
-  (let [f (get (methods ct/report) [::ct/default ::chuck/shrunk])]
-    (f m)))
 
 (defn check-spec-assertions [test-fn]
   (s/check-asserts true)
